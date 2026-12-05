@@ -84,6 +84,7 @@
     const value = field.value.trim();
     let ok = value.length > 0;
     if (ok && field.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    if (ok && field.type === 'tel') ok = /^[+()\d\s.\-]+$/.test(value) && value.replace(/\D/g, '').length >= 10;
     field.setAttribute('aria-invalid', String(!ok));
     document.getElementById(field.id + '-err').hidden = ok;
     return ok;
@@ -99,6 +100,21 @@
     status.focus({ preventScroll: false });
   };
 
+  /* Pop-up shown once the send has a real result */
+  const dialog = document.getElementById('sent-dialog');
+  const popup = (ok, firstName) => {
+    dialog.classList.toggle('failed', !ok);
+    document.getElementById('sent-title').textContent = ok ? 'Inquiry received' : 'Your inquiry didn’t send';
+    document.getElementById('sent-body').textContent = ok
+      ? `Thank you${firstName ? ', ' + firstName : ''}. We’ll reach out by email or phone to set up your complimentary 15-minute consultation.`
+      : 'Your answers are still in the form. Check your connection and try again.';
+    document.getElementById('sent-close').textContent = ok ? 'Close' : 'Try again';
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else alert(document.getElementById('sent-title').textContent);
+  };
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); // click outside closes
+  dialog.addEventListener('close', () => button.focus());
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (button.disabled) return;
@@ -113,13 +129,14 @@
     const v = name => form.elements[name].value.trim();
 
     // Honeypot: bots fill hidden fields. Show the normal confirmation, send nothing.
-    if (form.elements.website.value) { form.reset(); say('Thank you. Your inquiry has been received.', 'ok'); return; }
+    if (form.elements.website.value) { form.reset(); popup(true); return; }
 
     const payload = {
       name: v('name'),
       email: v('email'),
       business: v('business'),
       message: [
+        `Phone: ${v('phone')}`,
         `Online: ${v('online')}`,
         `What's missing: ${v('missing')}`,
         `Goal: ${v('goal')}`,
@@ -142,9 +159,12 @@
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       fields.forEach(f => f.removeAttribute('aria-invalid'));
-      say('Thank you. Your inquiry has been received. We’ll reply by email to arrange your complimentary 15-minute consultation.', 'ok');
+      const firstName = payload.name.split(/\s+/)[0];
+      say('Inquiry received. We’ll reach out to set up your complimentary 15-minute consultation.', 'ok');
+      popup(true, firstName);
     } catch {
       say('Your inquiry didn’t send. Your answers are still here, so try again in a moment.', 'bad');
+      popup(false);
     } finally {
       button.disabled = false;
       button.textContent = label;

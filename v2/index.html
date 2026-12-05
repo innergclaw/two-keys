@@ -373,12 +373,18 @@
           <p class="err" id="f-email-err" hidden>Enter an email address like name@business.com.</p>
         </div>
         <div class="field">
+          <label for="f-phone">Phone Number</label>
+          <p class="hint" id="f-phone-hint">Best number for your 15-minute call.</p>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" required maxlength="30" autocomplete="tel" aria-describedby="f-phone-hint f-phone-err">
+          <p class="err" id="f-phone-err" hidden>Enter a phone number with area code, like 215-555-0123.</p>
+        </div>
+        <div class="field">
           <label for="f-business">Business Name</label>
           <p class="hint" id="f-business-hint">What is your business called?</p>
           <input id="f-business" name="business" required maxlength="160" autocomplete="organization" aria-describedby="f-business-hint f-business-err">
           <p class="err" id="f-business-err" hidden>Enter your business name, or N/A.</p>
         </div>
-        <div class="field">
+        <div class="field full">
           <label for="f-online">Where Can We Find Your Business Online?</label>
           <p class="hint" id="f-online-hint">Website, social links, or N/A.</p>
           <input id="f-online" name="online" required maxlength="300" autocomplete="url" aria-describedby="f-online-hint f-online-err">
@@ -411,6 +417,13 @@
       <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
       <noscript><p class="form-status bad">This form needs JavaScript to send. Please enable it and try again.</p></noscript>
     </form>
+
+    <dialog class="sent" id="sent-dialog" aria-labelledby="sent-title" aria-describedby="sent-body">
+      <svg class="mark" viewBox="0 0 500 400" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 id="sent-title">Inquiry received</h2>
+      <p id="sent-body"></p>
+      <form method="dialog"><button class="btn btn-brass" id="sent-close" autofocus>Close</button></form>
+    </dialog>
   </div>
 </section>
 

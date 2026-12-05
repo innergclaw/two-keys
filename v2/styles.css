@@ -262,6 +262,19 @@ form.door{background:var(--smoke);border:1px solid var(--rule-night);border-radi
 .form-status.bad{padding:1rem 1.1rem;border-radius:6px;background:rgba(182,84,90,.15);border:1px solid rgba(224,134,139,.5)}
 .btn[disabled]{opacity:.6;cursor:progress}
 
+/* inquiry result pop-up */
+.sent{width:min(100% - 2.5rem,30rem);padding:clamp(2rem,5vw,2.75rem);border:1px solid var(--rule-night);border-radius:12px;background:var(--smoke);color:var(--ivory);text-align:center;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+.sent::backdrop{background:rgba(15,13,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sent[open]{animation:sent-in .45s var(--ease)}
+.sent[open]::backdrop{animation:fade-in .3s ease}
+@keyframes sent-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fade-in{from{opacity:0}}
+.sent .mark{width:5.5rem;margin:0 auto 1.25rem}
+.sent h2{font-size:clamp(2rem,5vw,2.6rem)}
+.sent p{margin:.9rem auto 1.75rem;max-width:34ch;color:#ddd2c3}
+.sent.failed h2{color:#f0a3a7}
+.sent.failed .mark{opacity:.55}
+
 /* ---------- Next steps ---------- */
 .next{padding:var(--section) 0}
 .rings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(1rem,2vw,1.75rem)}
