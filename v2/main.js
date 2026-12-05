@@ -28,9 +28,22 @@
   /* ---------- Before / after comparison sliders ---------- */
   document.querySelectorAll('.compare').forEach(frame => {
     const input = frame.querySelector('input[type=range]');
+    const lock = frame.querySelector('.tag-before');
+    const key = frame.querySelector('.tag-after');
+    // Each icon fades out once the divider reaches it: the key goes when you
+    // slide toward the locked site, the lock goes when you slide toward the redesign.
+    const hideCovered = v => {
+      const box = frame.getBoundingClientRect();
+      if (!box.width) return;
+      const pct = x => ((x - box.left) / box.width) * 100;
+      const l = lock.getBoundingClientRect(), k = key.getBoundingClientRect();
+      lock.classList.toggle('gone', v < pct(l.right));
+      key.classList.toggle('gone', v > pct(k.left));
+    };
     const set = value => {
       const v = Math.max(0, Math.min(100, value));
       frame.style.setProperty('--pos', v + '%');
+      hideCovered(v);
       input.value = Math.round(v);
       input.setAttribute('aria-valuetext', `${Math.round(v)}% locked site, ${100 - Math.round(v)}% unlocked redesign`);
     };
