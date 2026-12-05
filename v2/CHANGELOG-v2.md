@@ -27,7 +27,7 @@ Live homepage (`/index.html`) is **unchanged**. This preview has `noindex` set s
 6. Removed from public copy: founder names, "an OwnYourWeb studio", the "Our Partnering Services" and "Website Care" footer items, the "$99/month care" line, and "over a decade of experience".
 
 ## Placeholder content still required
-- **Before/after screenshots.** All four slots show labelled placeholder frames ("Before and after screenshots in development"). To add real ones, replace each `.ph` block inside `.layer.before` / `.layer.after` with
+- **Before/after screenshots.** iMunch Café now uses real captures (current imunchcafe.com homepage vs the iMunch Official redesign, same 1440×900 desktop viewport, order popup closed on the old site; files in `v2/work/`). The other three slots still show labelled placeholder frames ("Before and after screenshots in development"). To add real ones, replace each `.ph` block inside `.layer.before` / `.layer.after` with
   `<img src="work/NAME-before.webp" alt="..." width="1600" height="1000" loading="lazy" decoding="async">`
   Use the same viewport and section of the same site for both images. The HTML has a comment showing where.
 - Project statuses: iMunch "Demo / concept", Jhaus Interiors and New June "Concept / In development", 24K Catering "Demo", with a link to the existing demo.
