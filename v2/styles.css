@@ -127,7 +127,8 @@ h3{font:600 1.4rem/1.2 var(--display);letter-spacing:-.005em}
 .layer{position:absolute;inset:0}
 .layer img{width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
 .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-.tag{position:absolute;top:.75rem;z-index:2;font-size:.78rem;font-weight:600;padding:.25rem .65rem;border-radius:999px;pointer-events:none}
+.tag{position:absolute;top:.75rem;z-index:2;width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:50%;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.tag svg{width:1.3rem;height:1.3rem}
 .tag-before{left:.75rem;background:rgba(25,23,22,.82);color:var(--ivory)}
 .tag-after{right:.75rem;background:var(--oxblood);color:var(--ivory)}
 .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--ivory);z-index:3;pointer-events:none;box-shadow:0 0 0 1px rgba(25,23,22,.25)}
