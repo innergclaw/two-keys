@@ -26,6 +26,10 @@ Live homepage (`/index.html`) is **unchanged**. This preview has `noindex` set s
 5. The form went from 5 fields to the brief's 7 required fields, and the package dropdown was removed so visitors aren't forced to pick one.
 6. Removed from public copy: founder names, "an OwnYourWeb studio", the "Our Partnering Services" and "Website Care" footer items, the "$99/month care" line, and "over a decade of experience".
 
+## Added after the brief (owner request, Dec 5)
+- **FAQ section** ("Questions, answered") between How the Door Opens and the inquiry form, with a FAQ link in the header and footer. It has 10 questions. Only one answer opens at a time, it works with the keyboard by default, and it includes FAQPage structured data for search.
+- Every answer comes from the brief. Where the brief leaves something open (project timelines, post-launch support terms), the answer says it's set in the proposal or contract instead of promising specifics. **Partners: review the wording before launch.**
+
 ## Placeholder content still required
 - **Before/after screenshots.** iMunch Café now uses real captures (current imunchcafe.com homepage vs the iMunch Official redesign, same 1440×900 desktop viewport, order popup closed on the old site; files in `v2/work/`). The other three slots still show labelled placeholder frames ("Before and after screenshots in development"). To add real ones, replace each `.ph` block inside `.layer.before` / `.layer.after` with
   `<img src="work/NAME-before.webp" alt="..." width="1600" height="1000" loading="lazy" decoding="async">`
