@@ -1,0 +1,155 @@
+/* Two Keys v2 — page behaviour. No dependencies. */
+(() => {
+  const root = document.documentElement;
+
+  /* ---------- Hero keys: short, non-blocking, skippable ---------- */
+  if (root.classList.contains('keys-in')) {
+    const settle = () => {
+      root.classList.add('settled');
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => removeEventListener(t, settle));
+    };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, settle, { passive: true }));
+    setTimeout(settle, 2200);
+  }
+
+  /* ---------- Mobile menu ---------- */
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('primary-nav');
+  const setMenu = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
+
+  /* ---------- Before / after comparison sliders ---------- */
+  document.querySelectorAll('.compare').forEach(frame => {
+    const input = frame.querySelector('input[type=range]');
+    const set = value => {
+      const v = Math.max(0, Math.min(100, value));
+      frame.style.setProperty('--pos', v + '%');
+      input.value = Math.round(v);
+      input.setAttribute('aria-valuetext', `${Math.round(v)}% locked site, ${100 - Math.round(v)}% unlocked redesign`);
+    };
+    const fromPointer = e => {
+      const box = frame.getBoundingClientRect();
+      set(((e.clientX - box.left) / box.width) * 100);
+    };
+    let dragging = false;
+
+    input.addEventListener('input', () => set(Number(input.value)));
+
+    frame.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      dragging = true;
+      frame.setPointerCapture(e.pointerId);
+      // Touch waits for movement so a vertical scroll doesn't jump the divider.
+      if (e.pointerType !== 'touch') { fromPointer(e); e.preventDefault(); }
+      input.focus({ preventScroll: true });
+    });
+    frame.addEventListener('pointermove', e => { if (dragging) fromPointer(e); });
+    const stop = () => { dragging = false; };
+    frame.addEventListener('pointerup', stop);
+    frame.addEventListener('pointercancel', stop);
+    frame.addEventListener('lostpointercapture', stop);
+
+    set(50);
+  });
+
+  /* ---------- "Inquire" links pre-fill the goal field ---------- */
+  const goal = document.getElementById('f-goal');
+  document.querySelectorAll('[data-interest]').forEach(link => {
+    link.addEventListener('click', () => {
+      const line = `I’m interested in ${link.dataset.interest}.`;
+      if (!goal.value.trim()) goal.value = line + ' ';
+      else if (!goal.value.includes(line)) goal.value = line + '\n' + goal.value;
+    });
+  });
+
+  /* ---------- Inquiry form ----------
+     Keeps the live site's working delivery path (Supabase `inquiries` table,
+     columns name / email / business / message). The four new questions are
+     folded into `message` so no database change is needed. */
+  const form = document.getElementById('inquiry-form');
+  const status = document.getElementById('form-status');
+  const button = form.querySelector('button[type=submit]');
+  const fields = [...form.querySelectorAll('.fields input, .fields textarea')];
+  const ENDPOINT = 'https://fvikbznvelmbckcyvepn.supabase.co/rest/v1/inquiries';
+  const PUBLISHABLE_KEY = 'sb_publishable_Ad3ES-QZVISlO9wk3QWdlg_S2Q4GA96';
+
+  const check = field => {
+    const value = field.value.trim();
+    let ok = value.length > 0;
+    if (ok && field.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    field.setAttribute('aria-invalid', String(!ok));
+    document.getElementById(field.id + '-err').hidden = ok;
+    return ok;
+  };
+  fields.forEach(f => {
+    f.addEventListener('blur', () => { if (f.value) check(f); });
+    f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); });
+  });
+
+  const say = (text, tone) => {
+    status.className = 'form-status' + (tone ? ' ' + tone : '');
+    status.textContent = text;
+    status.focus({ preventScroll: false });
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (button.disabled) return;
+
+    const invalid = fields.filter(f => !check(f));
+    if (invalid.length) {
+      say(`Please complete ${invalid.length === 1 ? 'the highlighted field' : `the ${invalid.length} highlighted fields`}. Enter N/A or Not sure yet if a question doesn’t fit.`, 'bad');
+      invalid[0].focus();
+      return;
+    }
+
+    const v = name => form.elements[name].value.trim();
+
+    // Honeypot: bots fill hidden fields. Show the normal confirmation, send nothing.
+    if (form.elements.website.value) { form.reset(); say('Thank you. Your inquiry has been received.', 'ok'); return; }
+
+    const payload = {
+      name: v('name'),
+      email: v('email'),
+      business: v('business'),
+      message: [
+        `Online: ${v('online')}`,
+        `What's missing: ${v('missing')}`,
+        `Goal: ${v('goal')}`,
+        `Timeline: ${v('timeline')}`,
+        `Source: Two Keys v2 inquiry form`
+      ].join('\n\n')
+    };
+
+    button.disabled = true;
+    const label = button.textContent;
+    button.textContent = 'Sending…';
+    say('Sending your inquiry…');
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY, Prefer: 'return=minimal' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      fields.forEach(f => f.removeAttribute('aria-invalid'));
+      say('Thank you. Your inquiry has been received. We’ll reply by email to arrange your complimentary 15-minute consultation.', 'ok');
+    } catch {
+      say('Your inquiry didn’t send. Your answers are still here, so try again in a moment.', 'bad');
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();

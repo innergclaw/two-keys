@@ -1,0 +1,51 @@
+# Two Keys v2: implementation report
+
+Preview: https://innergclaw.github.io/two-keys/v2/
+Live homepage (`/index.html`) is **unchanged**. This preview has `noindex` set so search engines skip it.
+
+## Preserved
+- Two Keys name, the crossed-keys mark (ink/light key + red key), and its two-key symbolism. The mark was redrawn as crisp SVG so it scales cleanly and can animate.
+- Compact one-page homepage with anchor navigation.
+- Lock / Key problem-and-solution format and the four project names from the live site.
+- The two-specialty concept, now The Creative Key and The Technical Key.
+- **The working inquiry path.** It still posts to the same Supabase `inquiries` table with the same publishable key and columns (`name`, `email`, `business`, `message`). The four new questions go into `message`, so no database change is needed.
+- Static GitHub Pages setup: plain HTML, CSS and JS, with no build step and no framework.
+
+## Redesigned
+- Visual system: cinematic dark "night" scenes alternate with ivory editorial sheets. Bodoni Moda (display) is paired with Schibsted Grotesk (body), both self-hosted with no Google Fonts call. There's a subtle film grain on the dark sections.
+- Palette (exploratory, per brief): charcoal `#191716`, ivory `#F1E9DE`, oxblood `#7E3033` (`#B6545A` on dark grounds for legibility), brass `#C49C65`.
+- Hero: "Two Keys. One Door." The keys glide in from opposite sides (about 1.15s) with a brass glint where they meet. The animation doesn't block anything, stops on any click, key, scroll or touch, and is skipped entirely under reduced motion.
+- Work: the circles became a 2 × 2 grid of browser-window cards (one column on mobile) at 16:10, each with a working before/after slider. It supports pointer drag, touch drag that still lets the page scroll vertically, and the keyboard (arrow keys on a range input with an `aria-valuetext` description). It starts at 50%.
+- Packages, Why, Process, Inquiry, Next Steps and Footer are rebuilt with the brief's copy.
+
+## Structural changes (all called for by the brief)
+1. Our Work now sits directly under the hero.
+2. The circles were replaced with the 2 × 2 slider portfolio.
+3. Added "How the Door Opens", a five-step process: horizontal on wide screens, vertical on narrow ones.
+4. Added "Your Next Steps" directly below the inquiry form.
+5. The form went from 5 fields to the brief's 7 required fields, and the package dropdown was removed so visitors aren't forced to pick one.
+6. Removed from public copy: founder names, "an OwnYourWeb studio", the "Our Partnering Services" and "Website Care" footer items, the "$99/month care" line, and "over a decade of experience".
+
+## Placeholder content still required
+- **Before/after screenshots.** All four slots show labelled placeholder frames ("Before and after screenshots in development"). To add real ones, replace each `.ph` block inside `.layer.before` / `.layer.after` with
+  `<img src="work/NAME-before.webp" alt="..." width="1600" height="1000" loading="lazy" decoding="async">`
+  Use the same viewport and section of the same site for both images. The HTML has a comment showing where.
+- Project statuses: iMunch "Demo / concept", Jhaus Interiors and New June "Concept / In development", 24K Catering "Demo", with a link to the existing demo.
+- Service detail pages. Brand Identity, Content & Campaigns, Social Media & Digital Presence, and Email Marketing currently jump to the inquiry form and fill in the goal field. AI & Business Automation and Business Insights show "Coming soon" and don't link anywhere.
+- Privacy and legal links: none exist yet, so the footer has none.
+
+## Owner decisions blocking launch
+- Final font pairing, palette, and hero animation sign-off.
+- Four approved screenshot pairs, plus permission and status for each project. Also confirm the public name "Jhaus Interiors" versus "Jones Haus Interiors".
+- Exact pages, revisions, content allowances and integrations per package.
+- Maintenance terms and pricing (nothing published).
+- Whether to add a second call to the process, and which scheduling tool to use. The success message says only that you'll reply by email; nothing is booked automatically.
+- Service pages, checkout providers, and legal seller details.
+- Whether "We don't sell your customer data" is accurate. It is **not** on the page.
+- The consent line ("By submitting, you agree that Two Keys may use these details to respond to your inquiry.") needs owner review. So does notification routing: confirm someone is alerted when a row lands in Supabase.
+- Supabase: confirm row-level security on `inquiries` allows inserts only (no public reads). This is the same setup as the live site.
+- Anti-spam is a honeypot field for now. Consider adding a CAPTCHA service or a rate limit on the Supabase side.
+
+## To launch (after sign-off)
+1. Remove the `<meta name="robots" content="noindex">` line in `v2/index.html`.
+2. Either move the `v2/` files to the repo root (and update the `og:image` and logo URLs), or replace the root `index.html` with a redirect to `/v2/`.
