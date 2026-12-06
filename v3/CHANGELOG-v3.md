@@ -12,10 +12,16 @@ Where they disagreed, **the PDF won**, as the owners decided: Key Rings is added
 - Warm stone sheets alternate with dark sections: Work, Packages, Process and Next Steps are stone; Two Keys, Why, Inquiry and Footer are dark; the FAQ band is oxblood.
 - Fonts are unchanged (Bodoni Moda + Schibsted Grotesk). The official crossed-keys SVG logo is unchanged.
 
-## PDF edits applied
-- **Our Work:** title and "The transformations" centered. Instructions shortened to one centered sentence. Brand-red gradient fades from the hero down into the section. Cards gained an industry label (Café & Dining, Interior Design, Bakery & Desserts, Catering & Events).
-- **The Two Keys:** title and tagline centered. Each key's text centered in its panel, now paired with a key close-up image. Centered rule under the panels. Closing statement left-aligned on one line (desktop).
-- **Packages:** all text centered. "Website packages" became "Digital solutions built for business growth". "Two starting points" removed. A new "Every package includes" strip covers domain setup and the analytics baseline. Each package got "The partnership" perks rewritten in brand voice. **Key Rings** sits under the two packages as a blurred "Coming soon" card. The consultation line is one line on desktop.
+## Circled reference sections (Dec 6, second pass)
+Alexis's note says the circled visuals take priority over her earlier centering notes, so these four now follow the circled images:
+- **Hero** (desktop + phone): sculpture art, text on the left, square oxblood and outline buttons.
+- **Our Work:** stone background with a red fade from the hero. "Our Work" sits on the left with a brass rule and a "Four website transformations" label, and the one-line drag instruction below. Each frame has a **Before / After** bar (black / oxblood) under it, plus an italic project name with an industry label. The lock and key icons on the sliders stay.
+- **The Two Keys:** one dark banner. The title and small-caps tagline sit over an oxblood sculptural sweep on the left; the two specialties sit side by side with brass icons and a brass divider.
+- **What We Unlock:** the title block (eyebrow "Digital solutions for business growth") is on the left, with **three arched cards in one row**: One Key (stone), Two Keys (oxblood), and Key Rings (dark, blurred, Coming soon). Each card shows its price, one-liner and who it's for. The full build and partnership details open under "What's included". On tablet and phone the cards stack.
+
+## PDF edits applied (sections the circles didn't override)
+- **The Two Keys:** centered rule under the banner; the closing statement is left-aligned on one line (desktop).
+- **Packages:** "Website packages" became "Digital solutions for business growth". "Two starting points" removed. A new "Every package includes" strip covers domain setup and the analytics baseline. Each package got "The partnership" perks rewritten in brand voice. Key Rings is blurred with Coming soon. The consultation line is one line on desktop.
 - **Why Two Keys?:** brass centered title; brighter, bolder reason titles and lighter body text for readability.
 - **How the Door Opens:** title and tagline centered; numbered 01–05 timeline.
 - **FAQ:** moved to its own page (`faq.html`, same 10 questions and structured data). The homepage has a small centered oxblood band: "Questions? Answered." / "Before you open the door." / brass "Read the FAQ" button. The FAQ link in the nav goes to the page.

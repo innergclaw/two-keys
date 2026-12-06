@@ -25,7 +25,7 @@
 <link rel="preload" as="image" href="art/hero-portrait.webp" media="(max-width: 760px)">
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261206a">
+<link rel="stylesheet" href="styles.css?v=20261206b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -92,9 +92,9 @@
 <!-- 02 Our Work -->
 <section class="work stone" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <header class="sec-head center">
+    <header class="sec-head split">
       <h2 id="work-title">Our Work</h2>
-      <p class="sub">The transformations</p>
+      <p class="label">Four website transformations</p>
       <p class="intro">Drag across each frame to move from the locked site to the unlocked redesign.</p>
     </header>
     <div class="work-grid">
@@ -113,6 +113,7 @@
             <div class="handle" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
             <input type="range" min="0" max="100" value="50" aria-label="Comparison slider for iMunch Café: locked site on the left, unlocked redesign on the right">
           </div>
+          <div class="ba" aria-hidden="true"><span>Before</span><span>After</span></div>
         </div>
         <div class="proj-head"><h3>iMunch Café</h3><span class="cat">Café &amp; Dining</span></div>
         <dl class="lockkey">
@@ -131,6 +132,7 @@
             <div class="handle" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
             <input type="range" min="0" max="100" value="50" aria-label="Comparison slider for Jhaus Interiors: locked site on the left, unlocked redesign on the right">
           </div>
+          <div class="ba" aria-hidden="true"><span>Before</span><span>After</span></div>
         </div>
         <div class="proj-head"><h3>Jhaus Interiors</h3><span class="cat">Interior Design</span></div>
         <dl class="lockkey">
@@ -149,6 +151,7 @@
             <div class="handle" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
             <input type="range" min="0" max="100" value="50" aria-label="Comparison slider for New June: locked site on the left, unlocked redesign on the right">
           </div>
+          <div class="ba" aria-hidden="true"><span>Before</span><span>After</span></div>
         </div>
         <div class="proj-head"><h3>New June</h3><span class="cat">Bakery &amp; Desserts</span></div>
         <dl class="lockkey">
@@ -167,6 +170,7 @@
             <div class="handle" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
             <input type="range" min="0" max="100" value="50" aria-label="Comparison slider for 24K Catering: locked site on the left, unlocked redesign on the right">
           </div>
+          <div class="ba" aria-hidden="true"><span>Before</span><span>After</span></div>
         </div>
         <div class="proj-head"><h3>24K Catering</h3><span class="cat">Catering &amp; Events</span></div>
         <dl class="lockkey">
@@ -182,22 +186,22 @@
 <!-- 03 The Two Keys -->
 <section class="keys dark" id="two-keys" aria-labelledby="keys-title">
   <div class="wrap">
-    <header class="sec-head center">
-      <h2 id="keys-title">The Two Keys</h2>
-      <p class="sub">Two specialties. One shared vision.</p>
-    </header>
-    <div class="duo">
-      <article class="key-panel">
-        <img src="art/key-creative.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <div class="key-text">
+    <div class="keys-banner">
+      <div class="kb-title">
+        <h2 id="keys-title">The Two Keys</h2>
+        <p class="label">Two specialties. One shared vision.</p>
+      </div>
+      <article class="kb-col">
+        <svg class="kb-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="12" width="24" height="15" rx="1.5"/><path d="M4 12l2.2-6.3 22 0 -2.2 6.3"/><path d="M10.5 5.7L8.3 12M17 5.7l-2.2 6.3M23.5 5.7L21.3 12"/></svg>
+        <div>
           <h3>The Creative Key</h3>
           <p class="role">Creative Direction &amp; Experience</p>
           <p>We shape how a business is presented, understood, and experienced online through intentional visuals, storytelling, and content strategy.</p>
         </div>
       </article>
-      <article class="key-panel">
-        <img src="art/key-technical.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <div class="key-text">
+      <article class="kb-col">
+        <svg class="kb-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18.5 6l-5 20"/></svg>
+        <div>
           <h3>The Technical Key</h3>
           <p class="role">Web Design, Development &amp; Infrastructure</p>
           <p>We translate creative direction into responsive, functional websites with thoughtful integrations and reliable digital foundations.</p>
@@ -211,13 +215,86 @@
 
 <!-- 04 What We Unlock -->
 <section class="packages stone" id="packages" aria-labelledby="packages-title">
-  <div class="wrap">
-    <header class="sec-head center">
+  <div class="wrap pk-grid">
+    <header class="pk-head">
+      <p class="eyebrow">Digital solutions for business growth</p>
       <h2 id="packages-title">What We Unlock</h2>
-      <p class="sub">Digital solutions built for business growth</p>
       <p class="intro">Final pricing is quoted after your consultation, based on complexity, production, integrations, and agreed add-ons.</p>
     </header>
-
+      <article class="tier one">
+        <div class="arch" aria-hidden="true"></div>
+        <div class="tier-body">
+          <h3>One Key</h3>
+          <p class="price"><small>Starting at</small> <strong>$1,000</strong></p>
+          <p class="line">Revitalize what you’ve already built.</p>
+          <p class="for">For established businesses with existing identity, information, and usable materials ready for a refreshed digital presence.</p>
+          <details class="incl">
+            <summary>What’s included</summary>
+            <h4>The build</h4>
+            <ul>
+            <li>Essential digital presence audit, delivered after onboarding</li>
+            <li>Creative refinement, content organization, and enhancements of existing assets</li>
+            <li>Streamlined responsive website refresh or build, with essential launch checks</li>
+            <li>Clear menu or services, information, and contact pathways, as relevant</li>
+            <li>Working buttons and links into your existing third-party booking, ordering, or reservation platforms</li>
+            </ul>
+            <h4>The partnership</h4>
+            <ul>
+            <li>Search engine optimization (SEO)</li>
+            <li>Email support with replies within 3–4 business days</li>
+            <li>An annual data report and business analysis</li>
+            <li>Monthly maintenance billed on a set date each month</li>
+            </ul>
+          </details>
+          <a class="btn btn-ox" href="#inquiry" data-interest="the One Key package">Inquire About This Package</a>
+        </div>
+      </article>
+      <article class="tier two">
+        <div class="arch" aria-hidden="true"></div>
+        <div class="tier-body">
+          <h3>Two Keys</h3>
+          <p class="price"><small>Starting at</small> <strong>$2,200</strong></p>
+          <p class="line">Expand what your business can do online.</p>
+          <p class="for">For businesses needing deeper creative planning, more customized functionality, and a more developed digital customer experience.</p>
+          <details class="incl">
+            <summary>What’s included</summary>
+            <h4>The build</h4>
+            <ul>
+            <li>Expanded digital presence audit, delivered after onboarding</li>
+            <li>Deeper creative strategy, visual enhancement, and scoped digital content development</li>
+            <li>More customized responsive website structure and customer flow</li>
+            <li>Potential supported booking, menu, ordering, event, or inquiry integrations, defined during scoping</li>
+            <li>Expanded functional testing and launch</li>
+            </ul>
+            <h4>The partnership</h4>
+            <ul>
+            <li>Search and answer engine optimization (SEO + AEO)</li>
+            <li>Priority email support with replies within 1–2 business days</li>
+            <li>A data analysis report every six months</li>
+            <li>Monthly maintenance billed on the date that works best for you</li>
+            </ul>
+          </details>
+          <a class="btn btn-brass" href="#inquiry" data-interest="the Two Keys package">Inquire About This Package</a>
+        </div>
+      </article>
+      <article class="tier keyring" aria-labelledby="ring-title">
+        <div class="arch" aria-hidden="true"></div>
+        <div class="tier-body">
+          <h3 id="ring-title">Key Rings</h3>
+          <p class="soon-badge">Coming soon</p>
+          <div class="ring-body" aria-hidden="true">
+            <p class="line">Our most complete partnership.</p>
+            <ul>
+            <li>SEO + AEO, with AI integration options</li>
+            <li>A quarterly data analytics report</li>
+            <li>Monthly maintenance billed on the date that works best for you</li>
+            <li>Partner perks, including two complimentary ad campaigns</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+  </div>
+  <div class="wrap">
     <div class="every">
       <h3>Every package includes</h3>
       <ul>
@@ -225,71 +302,6 @@
         <li>A complimentary analytics baseline at kickoff, so we can measure your progress throughout our partnership</li>
       </ul>
     </div>
-
-    <div class="tiers">
-      <article class="tier">
-        <h3>One Key</h3>
-        <p class="line">Revitalize what you’ve already built.</p>
-        <p class="price"><small>Starting at</small> <strong>$1,000</strong></p>
-        <p class="for">For established businesses with existing identity, information, and usable materials ready for a refreshed digital presence.</p>
-        <div class="incl">
-          <h4>The build</h4>
-          <ul>
-            <li>Essential digital presence audit, delivered after onboarding</li>
-            <li>Creative refinement, content organization, and enhancements of existing assets</li>
-            <li>Streamlined responsive website refresh or build, with essential launch checks</li>
-            <li>Clear menu or services, information, and contact pathways, as relevant</li>
-            <li>Working buttons and links into your existing third-party booking, ordering, or reservation platforms</li>
-          </ul>
-          <h4>The partnership</h4>
-          <ul>
-            <li>Search engine optimization (SEO)</li>
-            <li>Email support with replies within 3–4 business days</li>
-            <li>An annual data report and business analysis</li>
-            <li>Monthly maintenance billed on a set date each month</li>
-          </ul>
-        </div>
-        <a class="btn btn-ox" href="#inquiry" data-interest="the One Key package">Inquire About This Package</a>
-      </article>
-      <article class="tier alt">
-        <h3>Two Keys</h3>
-        <p class="line">Expand what your business can do online.</p>
-        <p class="price"><small>Starting at</small> <strong>$2,200</strong></p>
-        <p class="for">For businesses needing deeper creative planning, more customized functionality, and a more developed digital customer experience.</p>
-        <div class="incl">
-          <h4>The build</h4>
-          <ul>
-            <li>Expanded digital presence audit, delivered after onboarding</li>
-            <li>Deeper creative strategy, visual enhancement, and scoped digital content development</li>
-            <li>More customized responsive website structure and customer flow</li>
-            <li>Potential supported booking, menu, ordering, event, or inquiry integrations, defined during scoping</li>
-            <li>Expanded functional testing and launch</li>
-          </ul>
-          <h4>The partnership</h4>
-          <ul>
-            <li>Search and answer engine optimization (SEO + AEO)</li>
-            <li>Priority email support with replies within 1–2 business days</li>
-            <li>A data analysis report every six months</li>
-            <li>Monthly maintenance billed on the date that works best for you</li>
-          </ul>
-        </div>
-        <a class="btn btn-brass" href="#inquiry" data-interest="the Two Keys package">Inquire About This Package</a>
-      </article>
-    </div>
-
-    <article class="tier ring" aria-labelledby="ring-title">
-      <div class="ring-veil"><h3 id="ring-title">Key Rings</h3><p class="soon-badge">Coming soon</p></div>
-      <div class="ring-body" aria-hidden="true">
-        <p class="line">Our most complete partnership.</p>
-        <ul>
-            <li>SEO + AEO, with AI integration options</li>
-            <li>A quarterly data analytics report</li>
-            <li>Monthly maintenance billed on the date that works best for you</li>
-            <li>Partner perks, including two complimentary ad campaigns</li>
-        </ul>
-      </div>
-    </article>
-
     <p class="fine">Following your consultation, you’ll receive a tailored scope, proposal, and secure payment link.</p>
   </div>
 </section>
@@ -472,6 +484,6 @@
   <button type="button" class="pager-down" aria-label="Next section"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 </nav>
 
-<script src="main.js?v=20261206a" defer></script>
+<script src="main.js?v=20261206b" defer></script>
 </body>
 </html>
