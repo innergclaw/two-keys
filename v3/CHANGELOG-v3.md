@@ -30,8 +30,8 @@ Alexis's note says the circled visuals take priority over her earlier centering 
 - **New:** a floating up/down arrow pair (bottom right) jumps to the previous or next section. It hides "up" at the top and "down" at the bottom, and works with the keyboard.
 
 ## Artwork
-- `art/` currently holds **temporary placeholders** cropped from Alexis's low-res mockup.
-- Final art was generated in Higgsfield (5 images: hero wide, hero portrait, creative key, technical key, doorway). It's waiting to be dropped in with the same filenames (`hero-wide`, `hero-portrait`, `key-creative`, `key-technical`, `doorway`, all `.webp`).
+- The hero (wide + phone) and the "Open the Door" doorway now use the **real Higgsfield renders**, linked directly from Higgsfield's image host. The arches on the package cards and the red sweep in The Two Keys banner are drawn in CSS.
+- **Before launch:** download those three images, convert them to compressed WebP (they're large PNGs), add them to the repo and point the page at the local copies. Higgsfield links can expire and are slower to load.
 
 ## Owner decisions still open
 - Approve the perk wording. AEO is spelled out as "answer engine optimization", and response times are stated as business days.
