@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Two Keys","description":"Creative Web Studio","url":"https://innergclaw.github.io/two-keys/","logo":"https://innergclaw.github.io/two-keys/v2/favicon.svg"}</script>
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=alexis-review-1">
+<link rel="stylesheet" href="styles.css?v=reference-review-2">
 <script>
   /* Start the key animation before first paint, unless reduced motion is requested. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) document.documentElement.classList.add('keys-in');
@@ -76,7 +76,7 @@
 <section class="hero night" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="descriptor">Two Keys, Creative Web Studio</p>
+      <p class="descriptor">Creative Web Studio</p>
       <h1 id="hero-title"><span>Two Keys.</span> <span>One Door.</span></h1>
       <p class="lede">Creative vision meets technical execution. We transform how businesses look, feel, and function online.</p>
       <div class="ctas">
@@ -84,7 +84,7 @@
         <a class="btn btn-line" href="#inquiry">Start an Inquiry</a>
       </div>
     </div>
-    <figure class="sculpture"><img src="sculpture.webp" alt="" width="370" height="597" fetchpriority="high"></figure>
+    <figure class="sculpture"><img src="arch-keys.webp" alt="" width="630" height="298" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -94,12 +94,13 @@
     <header class="sec-head">
       <div>
         <h2 id="work-title">Our Work</h2>
-        <p class="sub">The transformations</p>
+        <p class="eyeline">Selected transformations</p>
       </div>
       <p>Drag across each frame to move from the locked site to the unlocked redesign.</p>
     </header>
 
-    <div class="work-grid">
+    <div class="gallery-nav" hidden><button type="button" data-project="-1" aria-label="Previous project">←</button><button type="button" data-project="1" aria-label="Next project">→</button><span role="status" id="project-position"></span><button id="all-projects" type="button" aria-expanded="false" aria-controls="project-gallery">View all work</button></div>
+    <div class="work-grid" id="project-gallery">
 
       <!-- To add real screenshots: replace each .ph block with
            <img src="work/NAME-before.webp" alt="..." width="1600" height="1000" loading="lazy" decoding="async">
@@ -175,14 +176,12 @@
     </header>
     <div class="duo">
       <article>
-        <svg viewBox="-80 -80 500 160" aria-hidden="true" style="color:var(--oxblood)"><use href="#key"/></svg>
-        <h3>The Creative Key</h3>
+        <img class="detail-art" src="red-detail.webp" alt="" loading="lazy"><h3>The Creative Key</h3>
         <p class="role">Creative Direction &amp; Experience</p>
         <p>We shape how a business is presented, understood, and experienced online through intentional visuals, storytelling, and content strategy.</p>
       </article>
       <article>
-        <svg viewBox="-80 -80 500 160" aria-hidden="true" style="color:var(--ink)"><use href="#key"/></svg>
-        <h3>The Technical Key</h3>
+        <img class="detail-art" src="brass-detail.webp" alt="" loading="lazy"><h3>The Technical Key</h3>
         <p class="role">Web Design, Development &amp; Infrastructure</p>
         <p>We translate creative direction into responsive, functional websites with thoughtful integrations and reliable digital foundations.</p>
       </article>
@@ -197,7 +196,7 @@
     <header class="sec-head">
       <div>
         <h2 id="packages-title">What We Unlock</h2>
-        <p class="sub">From a focused refresh to a custom website.</p>
+        <p class="eyeline">Digital solutions for business growth</p>
       </div>
       <p>Final pricing is quoted after your consultation, based on complexity, production, integrations, and agreed add-ons.</p>
     </header>
@@ -207,8 +206,7 @@
         <h3>One Key</h3>
         <p class="line">Revitalize what you’ve already built.</p>
         <p class="price"><small>Starting at</small> <strong>$1,000</strong></p>
-        <p class="for">For established businesses with existing identity, information, and usable materials ready for a refreshed digital presence.</p>
-        <ul>
+        <p class="for">For established businesses with existing identity, information, and usable materials ready for a refreshed digital presence.</p><details class="inclusions"><summary>Package details</summary><ul>
           <li>Essential digital presence audit, delivered after onboarding</li>
           <li>Creative refinement, content organization, and enhancements of existing assets</li>
           <li>Streamlined responsive website refresh or build, with essential launch checks</li>
@@ -218,15 +216,14 @@
           <li>Email support within 3–4 business days</li>
           <li>Annual analytics report and business review</li>
           <li>A set billing date for monthly maintenance</li>
-        </ul>
+        </ul></details>
         <a class="btn btn-ox" href="#inquiry" data-interest="the One Key package">Inquire About This Package</a>
       </article>
       <article class="tier alt">
         <h3>Two Keys</h3>
         <p class="line">Expand what your business can do online.</p>
         <p class="price"><small>Starting at</small> <strong>$2,200</strong></p>
-        <p class="for">For businesses needing deeper creative planning, more customized functionality, and a more developed digital customer experience.</p>
-        <ul>
+        <p class="for">For businesses needing deeper creative planning, more customized functionality, and a more developed digital customer experience.</p><details class="inclusions"><summary>Package details</summary><ul>
           <li>Expanded digital presence audit, delivered after onboarding</li>
           <li>Deeper creative strategy, visual enhancement, and scoped digital content development</li>
           <li>More customized responsive website structure and customer flow</li>
@@ -236,13 +233,13 @@
           <li>Priority email support within 1–2 business days</li>
           <li>Analytics review every six months</li>
           <li>Your choice of monthly maintenance billing date</li>
-        </ul>
+        </ul></details>
         <a class="btn btn-line" href="#inquiry" data-interest="the Two Keys package">Inquire About This Package</a>
       </article>
-    </div>
     <article class="key-rings"><h3>Key Rings</h3><strong>Coming Soon</strong>
       <p class="future-scope">Search and answer engine optimization, optional AI integration, quarterly reporting and flexible monthly billing. Proposed perks include two complimentary ad campaigns.</p>
     </article>
+    </div>
     <p class="fine">Following your consultation, you’ll receive a tailored scope, proposal, and secure payment link.</p>
   </div>
 </section>
@@ -421,6 +418,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=alexis-review-1" defer></script>
+<script src="main.js?v=reference-review-2" defer></script>
 </body>
 </html>

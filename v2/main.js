@@ -90,6 +90,30 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   if (!form) return;
   const jump = document.querySelector('.section-jump');
+  const projects = [...document.querySelectorAll('.work-grid .project')];
+  const galleryNav = document.querySelector('.gallery-nav');
+  const showAll = document.getElementById('all-projects');
+  let selected = 0;
+  let expanded = false;
+  function renderGallery() {
+    projects.forEach((project, index) => { project.hidden = !expanded && index !== selected; });
+    document.getElementById('project-position').textContent = expanded ? 'All projects' :
+      (selected + 1) + ' / ' + projects.length + ' · ' + projects[selected].querySelector('h3').textContent;
+    showAll.setAttribute('aria-expanded', String(expanded));
+    showAll.textContent = expanded ? 'Show one project' : 'View all work';
+  }
+  galleryNav.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button === showAll) expanded = !expanded;
+    else {
+      selected = (selected + Number(button.dataset.project) + projects.length) % projects.length;
+      expanded = false;
+    }
+    renderGallery();
+  });
+  galleryNav.hidden = false;
+  renderGallery();
   const sections = [...document.querySelectorAll('main > section, .site-foot')];
   const header = document.querySelector('.site-head');
   jump.hidden = false;
