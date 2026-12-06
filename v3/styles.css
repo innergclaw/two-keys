@@ -217,6 +217,10 @@ h3{font:600 1.35rem/1.2 var(--display);letter-spacing:-.005em}
 .tier.keyring{background:linear-gradient(170deg,#2a2321,var(--night));color:var(--ivory);border-color:#2a2321}
 .tier.keyring .arch{background:radial-gradient(ellipse 60% 90% at 75% 100%,rgba(214,177,124,.35),transparent 70%),linear-gradient(180deg,#2d2725,#1d1918)}
 .tier.keyring .arch::before{background:linear-gradient(180deg,rgba(214,177,124,.55),rgba(120,90,60,.25));box-shadow:inset 6px 0 14px rgba(0,0,0,.45)}
+.tier .arch.has-art{background:var(--ink)}
+.tier .arch.has-art::before{display:none}
+.tier .arch.has-art img{width:100%;height:100%;object-fit:cover;object-position:30% 55%;
+  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
 .tier-body{display:flex;flex-direction:column;flex:1;padding:clamp(1.25rem,2vw,1.75rem)}
 .tier h3{font:500 clamp(1.8rem,2.5vw,2.3rem)/1.05 var(--display)}
 .price{display:flex;flex-direction:column;gap:.3rem;margin:.9rem 0 .8rem}
