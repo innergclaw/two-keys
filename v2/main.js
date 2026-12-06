@@ -87,6 +87,20 @@
      columns name / email / business / message). The four new questions are
      folded into `message` so no database change is needed. */
   const form = document.getElementById('inquiry-form');
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if (!form) return;
+  const jump = document.querySelector('.section-jump');
+  const sections = [...document.querySelectorAll('main > section, .site-foot')];
+  const header = document.querySelector('.site-head');
+  jump.hidden = false;
+  jump.addEventListener('click', event => {
+    const direction = Number(event.target.closest('button')?.dataset.step);
+    if (!direction) return;
+    const ordered = direction > 0 ? sections : [...sections].reverse();
+    const target = ordered.find(section =>
+      (section.getBoundingClientRect().top - header.offsetHeight) * direction > 12);
+    if (target) target.scrollIntoView({block: 'start'});
+  });
   const status = document.getElementById('form-status');
   const button = form.querySelector('button[type=submit]');
   const fields = [...form.querySelectorAll('.fields input, .fields textarea')];
