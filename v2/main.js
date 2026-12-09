@@ -12,6 +12,47 @@
     setTimeout(settle, 2200);
   }
 
+  // Reveal each composition once, including projects opened later in the gallery.
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
+    const groups = [
+      ['.sec-head, .faq-head, .inquiry-intro, .faq-callout h2', 'heading'],
+      ['.project .browser, .detail-art', 'image'],
+      ['.tiers > article, .reasons li, .steps li, .rings li, .qa', 'card']
+    ];
+    const entrances = {
+      heading: [{opacity: 0, transform: 'translateY(24px)'}, {opacity: 1, transform: 'none'}],
+      image: [{clipPath: 'inset(6% 0 14% 0)'}, {clipPath: 'inset(0)'}],
+      card: [{opacity: .25, transform: 'translateY(28px)'}, {opacity: 1, transform: 'none'}]
+    };
+    const running = new Set();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        if (motionPreference.matches || target.contains(document.activeElement)) return;
+        const {motion, delay} = target.dataset;
+        const animation = target.animate(entrances[motion], {
+          duration: motion === 'image' ? 900 : 680, delay: Number(delay),
+          easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'
+        });
+        running.add(animation);
+        animation.finished.then(() => running.delete(animation), () => running.delete(animation));
+      });
+    }, {threshold: 0.06});
+    for (const [selector, type] of groups) {
+      document.querySelectorAll(selector).forEach(el => {
+        el.dataset.motion = type;
+        const siblings = Array.from(el.parentElement.children);
+        el.dataset.delay = type === 'card' ? Math.min(siblings.indexOf(el), 3) * 65 : 0;
+        observer.observe(el);
+      });
+    }
+    motionPreference.addEventListener('change', () => {
+      if (motionPreference.matches) running.forEach(animation => animation.cancel());
+    });
+  }
+
   /* ---------- Mobile menu ---------- */
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('primary-nav');
