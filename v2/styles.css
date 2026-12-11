@@ -302,6 +302,88 @@ a.ring:focus-visible .bow{outline:2px solid var(--oxblood);outline-offset:5px}
 .site-foot a:hover{text-decoration:underline}
 .legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--rule-night);font-size:.85rem;color:var(--mute-night)}
 
+
+/* ---------- Dec 11 revisions: alignment and new content (same tokens, no new styling language) ---------- */
+/* centred section heads */
+.sec-head.center{grid-template-columns:1fr;justify-items:center;text-align:center;align-items:start}
+.sec-head.center .sub{margin-inline:auto;max-width:none}
+.sec-head.center p:not(.sub){max-width:62ch;margin-inline:auto}
+
+/* Our Work: lock/key labels, capability ovals, demo link */
+.lockkey div{grid-template-columns:5.4rem 1fr}
+.chips{display:flex;flex-wrap:nowrap;gap:.4rem;margin-top:1.15rem}
+.chips li{flex:none;padding:.34rem .7rem;border:1px solid var(--rule-night);border-radius:999px;font-size:.74rem;line-height:1.2;color:var(--mute-night);white-space:nowrap}
+.project .unlock{margin-top:1.2rem;font-size:.9rem;letter-spacing:.06em}
+.project .unlock.soon{color:var(--mute-night);text-decoration:none;cursor:default}
+
+/* The Two Keys: centred key descriptions, centred rule, one-line statement */
+.duo article{text-align:center;padding-inline:clamp(1rem,3vw,3rem)}
+.duo article+article{padding-left:clamp(1rem,3vw,3rem)}
+.duo svg{margin-inline:auto}
+.duo p:last-child{margin-inline:auto}
+.closing{max-width:none;border-top:0;position:relative;font-size:clamp(1.05rem,1.95vw,1.7rem)}
+.closing::before{content:"";position:absolute;top:0;left:50%;width:min(16rem,40%);height:1px;background:var(--rule-ivory);transform:translateX(-50%)}
+@media (min-width:861px){.closing{white-space:nowrap}}
+
+/* Packages: centred text, partnership lists, Key Rings, every-package note */
+.tier{text-align:center;align-items:center}
+.tier .price{justify-content:center;align-self:stretch}
+.tier ul{justify-items:center}
+.tier li{padding-left:0}
+.tier li::before{position:static;display:inline-block;margin-right:.55rem;vertical-align:.08em}
+.tier .btn{align-self:center}
+.tier .ongoing{font:italic 400 1.15rem/1.3 var(--display);color:var(--oxblood);margin:-.6rem 0 .8rem}
+.tier.alt .ongoing{color:#f0cfa0}
+.ring-tier{grid-column:1/-1;position:relative;overflow:hidden}
+.soon-note{font-weight:600;color:var(--oxblood);margin:.35rem 0 1rem}
+.veiled{filter:blur(5px);opacity:.55;user-select:none;pointer-events:none}
+.veiled .line{margin:0 0 1rem}
+.veiled ul{margin-bottom:0}
+.every{margin-top:clamp(1.75rem,3vw,2.5rem);text-align:center}
+.every h3{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin-bottom:.9rem}
+.every ul{display:grid;gap:.5rem;justify-items:center;color:var(--mute-ivory)}
+.packages .fine{max-width:none;text-align:center}
+@media (min-width:861px){.packages .fine{white-space:nowrap}}
+
+/* Why: brand-gold title, stronger headings and body for legibility */
+.gold-title{color:var(--brass)}
+.reasons h3{font-weight:700;color:var(--ivory)}
+.reasons p{color:#eae1d3}
+
+/* FAQ band (questions moved to faq.html) */
+.faq-band{display:grid;justify-items:center;text-align:center;gap:.2rem;padding:clamp(3rem,6vw,4.5rem) 0 0;border-top:1px solid var(--rule-ivory)}
+.faq-band h2{font-size:clamp(2rem,4vw,3.2rem)}
+.faq-band .sub{margin:.5rem 0 1.6rem}
+.faq{padding-bottom:clamp(3.5rem,7vw,5.5rem)}
+
+/* Inquiry: two lines */
+.inquiry-intro .sub span{display:block}
+
+/* FAQ page */
+.faq-page-head{padding:clamp(3.5rem,8vw,6rem) 0 clamp(2.5rem,5vw,3.5rem);text-align:center}
+.faq-page-head h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1}
+.faq-page-head .sub{margin-inline:auto}
+.faq-page-head .muted{margin-top:1.2rem}
+.faq-page-list{padding:clamp(3rem,6vw,5rem) 0 var(--section)}
+.faq-page-list .qa-list{max-width:52rem;margin-inline:auto}
+.faq-page-list .back{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:clamp(2.5rem,5vw,3.5rem)}
+
+/* Section navigation: step up and down the page */
+.sec-nav{position:fixed;right:clamp(.9rem,2.5vw,1.6rem);bottom:clamp(.9rem,2.5vw,1.6rem);z-index:40;display:grid;gap:.45rem;transition:opacity .3s,transform .3s var(--ease)}
+.sec-nav.is-hidden{opacity:0;transform:translateY(8px);pointer-events:none}
+.sec-nav-btn{width:2.9rem;height:2.9rem;display:grid;place-items:center;border-radius:50%;border:1px solid var(--brass);background:color-mix(in srgb,var(--night) 88%,transparent);color:var(--brass);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.3);transition:background-color .2s,color .2s}
+.sec-nav-btn:hover{background:var(--brass);color:var(--ink)}
+.sec-nav-btn:disabled{opacity:.35;cursor:default;background:color-mix(in srgb,var(--night) 88%,transparent);color:var(--brass)}
+
+@media (max-width:860px){
+  .chips{flex-wrap:wrap}
+  .duo article+article{padding-left:clamp(1rem,3vw,3rem)}
+}
+@media (max-width:520px){
+  .lockkey div{grid-template-columns:1fr;gap:.2rem}
+}
+@media print{.sec-nav{display:none}}
+
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .rings{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2.5rem}

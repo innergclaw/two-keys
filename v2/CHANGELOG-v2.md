@@ -67,3 +67,28 @@ Live homepage (`/index.html`) is **unchanged**. This preview has `noindex` set s
   - Files are in `v2/brand/`: `keys.webp`, `keys-sm.webp/.png`, `logo-full.webp`, `apple-touch-icon.png`.
 - **Jones Haus Interiors card (Dec 11):** now a real comparison. Jones Haus had no website (Instagram and Facebook only), so the **locked** side is an honest "No website, @joneshaus_interiors" frame. The **unlocked** side is a 1440×900 screenshot of the Two Keys demo (innergclaw/ownyourweb-demos, commit bc36cd4), rendered with its real fonts. The card is renamed from "Jhaus Interiors" to **Jones Haus Interiors**, its status is **Demo**, the Lock line is updated, and a "View the demo" link is added.
 - **24K Catering card (Dec 11):** now a real comparison. **Locked** side: "No website, no online menu or way to order." **Unlocked** side: a 1440×900 screenshot of the Two Keys demo (ownyourweb-demos be9d829) with its real fonts and its intro motion settled. The Lock line now begins "No website yet:". The existing "View the demo" link stays.
+
+## Dec 11 (late morning): Alexis's revision list applied to v2
+
+Source: her Slack note and "TwoKey Website Revision to Final Instructions (1).pdf" (Dec 11).
+Design, colors, type and section placement are unchanged; only copy and alignment moved.
+
+- Hero eyebrow: "Creative Web Studio".
+- Our Work: header centred, tagline "Every lock requires a different key.", new intro.
+  Her Lock/Key copy for all four projects, capability ovals (no links), UNLOCK THE DEMO links
+  (iMunch → innergclaw.github.io/imunch, Jones Haus and 24K → their demos).
+  New June: status "Still unlocking", COMING SOON with no link.
+- The Two Keys: title, tagline and both key descriptions centred; the rule above the
+  closing line is centred; the closing statement stays left on one line (desktop).
+- What We Unlock: centred; tagline "Websites built to open new doors for your business.";
+  "Two starting points" removed; Ongoing partnership lists per package; Key Rings card
+  (blurred, Coming soon); "Every package includes" (domain setup, analytics baseline);
+  closing line on one line.
+- Why Two Keys: title centred in brand brass; headings bolder and body brighter for legibility.
+- How the Door Opens: header centred.
+- FAQ: questions moved to v2/faq.html; homepage band is now a small centred
+  "Questions? Answered. / Before you open the door." with a brass FAQ button.
+- Open the Door: the two sentences on separate lines.
+- Your Next Steps: centred; the "Each service will get its own page" line removed.
+- Section navigation: up/down buttons, bottom right, hidden at the top of the page.
+- Not done: "possibly test the FAQ section in red" (a design change; left as is).

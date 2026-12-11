@@ -74,6 +74,7 @@
 
   /* ---------- "Inquire" links pre-fill the goal field ---------- */
   const goal = document.getElementById('f-goal');
+  if (goal) {
   document.querySelectorAll('[data-interest]').forEach(link => {
     link.addEventListener('click', () => {
       const line = `I’m interested in ${link.dataset.interest}.`;
@@ -183,6 +184,42 @@
       button.textContent = label;
     }
   });
+
+  } /* end inquiry block (absent on faq.html) */
+
+  /* ---------- Section navigation: step up and down the page ---------- */
+  const secNav = document.getElementById('sec-nav');
+  if (secNav) {
+    const secs = [...document.querySelectorAll('main > section[id]')];
+    const up = secNav.querySelector('[data-dir="-1"]');
+    const down = secNav.querySelector('[data-dir="1"]');
+    const current = () => {
+      const y = innerHeight * 0.35;
+      let i = 0;
+      secs.forEach((s, n) => { if (s.getBoundingClientRect().top <= y) i = n; });
+      return i;
+    };
+    secNav.addEventListener('click', e => {
+      const btn = e.target.closest('.sec-nav-btn');
+      if (!btn || btn.disabled) return;
+      const dir = Number(btn.dataset.dir);
+      const i = current();
+      // Going up from mid-section first returns to the top of that section.
+      if (dir < 0 && secs[i].getBoundingClientRect().top < -8) { secs[i].scrollIntoView({ block: 'start' }); return; }
+      const next = secs[Math.max(0, Math.min(secs.length - 1, i + dir))];
+      next.scrollIntoView({ block: 'start' });
+    });
+    const update = () => {
+      const atTop = scrollY < 24;
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 24;
+      secNav.classList.toggle('is-hidden', atTop);
+      up.disabled = atTop;
+      down.disabled = atEnd || current() === secs.length - 1;
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
