@@ -429,3 +429,62 @@ a.ring:focus-visible .bow{outline:2px solid var(--oxblood);outline-offset:5px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---- Dec 11 revisions (Alexis) ---------------------------------------- */
+
+/* Lock / Key copy is longer now: give the label column room and the prose air */
+.lockkey{max-width:62ch;gap:.85rem}
+.lockkey div{grid-template-columns:5.4rem 1fr}
+.lockkey dt{white-space:nowrap}
+
+/* Capability tags — oval, non-interactive, one line per project */
+.caps{display:flex;flex-wrap:nowrap;gap:.5rem;margin:1.1rem 0 1.25rem;overflow-x:auto;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.caps::-webkit-scrollbar{display:none}
+.caps li{flex:none;padding:.4rem clamp(.5rem,1.1vw,.8rem);border:1px solid var(--rule-stone);
+  border-radius:999px;background:rgba(255,255,255,.35);color:var(--text-stone);
+  font:600 clamp(.68rem,.82vw,.76rem)/1.3 var(--text);letter-spacing:.01em;white-space:nowrap}
+
+/* UNLOCK THE DEMO */
+.btn-unlock{display:inline-flex;align-items:center;justify-content:center;min-height:2.85rem;
+  padding:.7rem 1.4rem;border:1px solid var(--oxblood);border-radius:2px;background:var(--oxblood);
+  color:var(--ivory);font:700 .82rem/1.2 var(--text);letter-spacing:.09em;text-transform:uppercase;
+  text-decoration:none;transition:background-color .25s,border-color .25s,transform .25s var(--ease)}
+.btn-unlock:hover{background:#933a3e;border-color:#933a3e}
+.btn-unlock:active{transform:translateY(1px)}
+.btn-unlock.is-soon{background:transparent;color:var(--text-stone);border-color:var(--rule-stone);
+  cursor:default;letter-spacing:.09em}
+.btn-unlock.is-soon:hover{background:transparent;border-color:var(--rule-stone)}
+
+/* "STILL UNLOCKING" status reads as pending rather than shipped */
+.chrome .status{white-space:nowrap}
+
+@media (max-width:620px){
+  .lockkey div{grid-template-columns:1fr;gap:.15rem}
+  .lockkey dt{font-size:1rem}
+}
+
+/* S3 — centre the banner title, tagline and both key descriptions */
+.kb-title{text-align:center}
+.kb-col{flex-direction:column;align-items:center;text-align:center;gap:.85rem}
+.kb-col .kb-ico{margin-inline:auto}
+.kb-col p{max-width:46ch;margin-inline:auto}
+
+/* S4 — centre the packages header and card contents */
+.pk-head{text-align:center;padding-right:0}
+.pk-head .intro{margin-inline:auto}
+.tier-body{text-align:center}
+.tier-body .price{justify-content:center}
+
+/* Section navigation control */
+.sec-nav{position:fixed;right:clamp(.7rem,2vw,1.5rem);bottom:clamp(.9rem,3vw,2rem);z-index:40;
+  display:flex;flex-direction:column;gap:.4rem;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.sec-nav.is-hidden{opacity:0;transform:translateY(.6rem);pointer-events:none}
+.sec-nav-btn{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;cursor:pointer;
+  border:1px solid rgba(196,156,101,.5);border-radius:999px;background:rgba(20,18,16,.78);
+  color:var(--brass);backdrop-filter:blur(8px);
+  transition:background-color .25s,color .25s,border-color .25s,opacity .25s}
+.sec-nav-btn:hover:not(:disabled){background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.sec-nav-btn:disabled{opacity:.3;cursor:default}
+@media (prefers-reduced-motion:reduce){.sec-nav,.sec-nav-btn{transition:none}}
+@media print{.sec-nav{display:none}}

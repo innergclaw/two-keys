@@ -39,3 +39,37 @@ Alexis's note says the circled visuals take priority over her earlier centering 
 - Screenshots for Jhaus Interiors, New June and 24K Catering, plus the public name (Jhaus vs Jones Haus).
 - Whether "We don't sell your customer data" is accurate (still not on the site).
 - The consent line and notification routing for inquiries (unchanged from v2).
+
+## Dec 11 revisions (Alexis)
+
+Source: "TwoKey Website Revision to Final Instructions (1).pdf" plus her Slack note of the
+same morning, which adds material the PDF doesn't carry. Where the two disagree on the
+hero, the Slack note wins — it is three minutes later. v3 already read "Creative Web Studio"
+in the hero eyebrow, so that item needed no change.
+
+### Content ported from v2
+- Jones Haus Interiors and 24K Catering now use the real before/after screenshots. Both
+  "locked" sides are the honest "No website" frames.
+- "Jhaus" is gone; the public name is Jones Haus Interiors throughout.
+
+### Our Work
+- Header centred. "Four website transformations" → "Every lock requires a different key."
+- New intro paragraph, centred under the title.
+- The Lock / The Key copy replaced with Alexis's wording for all four projects.
+- Capability tags added as ovals on one line per project — not links, no action.
+- "View the demo" → UNLOCK THE DEMO, linked: iMunch to the live site, Jones Haus and 24K
+  to their demos. New June is COMING SOON with no link and a STILL UNLOCKING status.
+
+### Other sections
+- The Two Keys: banner title, tagline and both key descriptions centred.
+- What We Unlock: header and card bodies centred.
+- Section navigation added — a pair of controls, fixed bottom right, that step up and down
+  the page. Hidden at the top, disabled at the end, hidden for print and reduced-motion safe.
+
+### Housekeeping
+- The five hero and section images were hotlinked to a third-party CDN. They are now in
+  `v3/art/` as WebP: 23 MB of PNG became 580 KB.
+
+### Still open
+- "Possibly test changing the FAQ band to red" — left oxblood for now, easy to flip.
+- Brand "yellow" read as brass (#c49c65); confirm with Alexis if she means a truer yellow.

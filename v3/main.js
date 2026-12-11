@@ -218,5 +218,46 @@
     addEventListener('resize', update);
     update();
   }
+
+  /* Section navigation — step through the page's sections, up or down. */
+  (function(){
+    var nav = document.getElementById('secNav');
+    if (!nav) return;
+    var ids = ['top','work','two-keys','packages','why','process','faq','inquiry','next-steps'];
+    var secs = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    if (secs.length < 2) return;
+
+    function currentIndex(){
+      var y = scrollY + innerHeight * 0.35, best = 0;
+      for (var i = 0; i < secs.length; i++){
+        if (secs[i].getBoundingClientRect().top + scrollY <= y) best = i;
+      }
+      return best;
+    }
+    nav.addEventListener('click', function(e){
+      var btn = e.target.closest('.sec-nav-btn');
+      if (!btn) return;
+      var dir = Number(btn.dataset.dir);
+      var i = currentIndex();
+      // Going up from mid-section returns to the top of the section you are in.
+      if (dir < 0){
+        var top = secs[i].getBoundingClientRect().top;
+        if (top < -8) { secs[i].scrollIntoView({behavior:'smooth', block:'start'}); return; }
+      }
+      var next = Math.min(secs.length - 1, Math.max(0, i + dir));
+      secs[next].scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    function update(){
+      var i = currentIndex(), atTop = scrollY < 24;
+      var atEnd = (innerHeight + scrollY) >= (document.body.scrollHeight - 24);
+      nav.classList.toggle('is-hidden', atTop);
+      nav.querySelector('[data-dir="-1"]').disabled = atTop;
+      nav.querySelector('[data-dir="1"]').disabled = atEnd || i === secs.length - 1;
+    }
+    addEventListener('scroll', update, {passive:true});
+    addEventListener('resize', update);
+    update();
+  })();
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
