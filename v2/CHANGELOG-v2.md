@@ -65,3 +65,4 @@ Live homepage (`/index.html`) is **unchanged**. This preview has `noindex` set s
   - The Two Keys section: the Creative Key icon is now gold, the Technical Key black, matching the logo.
   - Favicon, Apple touch icon and social share image (`og.png`, the full logo on ivory) are all updated.
   - Files are in `v2/brand/`: `keys.webp`, `keys-sm.webp/.png`, `logo-full.webp`, `apple-touch-icon.png`.
+- **Jones Haus Interiors card (Dec 11):** now a real comparison. Jones Haus had no website (Instagram and Facebook only), so the **locked** side is an honest "No website, @joneshaus_interiors" frame. The **unlocked** side is a 1440×900 screenshot of the Two Keys demo (innergclaw/ownyourweb-demos, commit bc36cd4), rendered with its real fonts. The card is renamed from "Jhaus Interiors" to **Jones Haus Interiors**, its status is **Demo**, the Lock line is updated, and a "View the demo" link is added.
