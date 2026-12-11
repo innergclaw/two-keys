@@ -55,3 +55,13 @@ Live homepage (`/index.html`) is **unchanged**. This preview has `noindex` set s
 ## To launch (after sign-off)
 1. Remove the `<meta name="robots" content="noindex">` line in `v2/index.html`.
 2. Either move the `v2/` files to the repo root (and update the `og:image` and logo URLs), or replace the root `index.html` with a redirect to `/v2/`.
+
+## Dec 11 — restored + new logo
+- v2 is back to the Dec 5 version Nasirr picked: dark cinematic look, slider portfolio with the lock and key icons, and the in-page FAQ. The OwnYourWeb account's later v2 edits (Dec 6–8: sculpture hero, visual-reference match, scroll animation) were replaced. They're still in git history (commits 113231b, 0f6c753, 80ddca5) if anyone needs them.
+- **New official logo** (gold + black keys, "Two Keys™ / Creative Web Studio"): cut out from `Primary_Logo_Transparent.png`, whose "transparent" background was really a faint white haze. It's cleaned so it sits on dark backgrounds without a halo.
+  - Header and footer: the gold and black keys icon + "Two Keys™".
+  - Hero: the large gold and black keys replace the old animated red and ivory mark. They rise in once on load and stay still if the visitor prefers reduced motion.
+  - Inquiry pop-up: keys icon.
+  - The Two Keys section: the Creative Key icon is now gold, the Technical Key black, matching the logo.
+  - Favicon, Apple touch icon and social share image (`og.png`, the full logo on ivory) are all updated.
+  - Files are in `v2/brand/`: `keys.webp`, `keys-sm.webp/.png`, `logo-full.webp`, `apple-touch-icon.png`.
