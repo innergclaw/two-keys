@@ -234,7 +234,9 @@ h3{font:600 1.4rem/1.2 var(--display);letter-spacing:-.005em}
 }
 
 /* ---------- Inquiry ---------- */
-.inquiry{padding:var(--section) 0}
+.inquiry{padding:var(--section) 0;background:var(--oxblood)}
+.inquiry .sub{color:#f0cfa0}
+.inquiry-intro .lede{color:#f1e4d3}
 .inquiry-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2.5rem,6vw,6rem);align-items:start}
 .inquiry-intro{position:sticky;top:6rem}
 .inquiry-intro h2{font-size:clamp(3rem,7vw,6rem)}

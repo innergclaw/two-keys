@@ -91,4 +91,4 @@ Design, colors, type and section placement are unchanged; only copy and alignmen
 - Open the Door: the two sentences on separate lines.
 - Your Next Steps: centred; the "Each service will get its own page" line removed.
 - Section navigation: up/down buttons, bottom right, hidden at the top of the page.
-- Not done: "possibly test the FAQ section in red" (a design change; left as is).
+- Open the Door (inquiry) background changed from charcoal to the brand red (oxblood), at the owner's request. The form card stays dark.
