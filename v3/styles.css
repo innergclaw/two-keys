@@ -488,3 +488,9 @@ a.ring:focus-visible .bow{outline:2px solid var(--oxblood);outline-offset:5px}
 .sec-nav-btn:disabled{opacity:.3;cursor:default}
 @media (prefers-reduced-motion:reduce){.sec-nav,.sec-nav-btn{transition:none}}
 @media print{.sec-nav{display:none}}
+
+/* Official crossed-keys logo in header, footer and the sent dialog */
+.brand .brand-mark{width:2.9rem;height:auto}
+.foot-brand .brand .brand-mark{width:3.6rem}
+.sent .brand-mark{width:6rem;height:auto;margin:0 auto 1.25rem}
+.sent.failed .brand-mark{opacity:.55}
