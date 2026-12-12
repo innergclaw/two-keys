@@ -92,3 +92,6 @@ Design, colors, type and section placement are unchanged; only copy and alignmen
 - Your Next Steps: centred; the "Each service will get its own page" line removed.
 - Section navigation: up/down buttons, bottom right, hidden at the top of the page.
 - Open the Door (inquiry) background changed from charcoal to the brand red (oxblood), at the owner's request. The form card stays dark.
+
+## Dec 12
+- The Two Keys closing statement is now centred, bold and in the logo gold (#b8872c). Same change on twokeyswork.com.
